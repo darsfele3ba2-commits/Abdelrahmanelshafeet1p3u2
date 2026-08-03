@@ -1,0 +1,1033 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 2: Staying Connected - ELMISTER IN ENGLISH - First Prep First Term</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Emerald / Teal Theme for Mr.Abdelrahman Elshafie */
+            --primary: #059669;
+            --secondary: #10b981;
+            --success: #047857;
+            --danger: #ef4444;
+            --warning: #fbbf24;
+            --dark: #064e3b;
+            --light: #f0fdf4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .arabic-text {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #d1fae5, #6ee7b7);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #064e3b, #059669);
+            color: white;
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            border-bottom: 4px solid #34d399;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .logo-container {
+            width: 240px; 
+            height: 240px; 
+            border-radius: 20px; 
+            overflow: hidden;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 4px solid #fff;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .logo-container:hover {
+            transform: scale(1.03) rotate(2deg);
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            display: block;
+            background-color: white;
+            padding: 5px; 
+        }
+
+        .titles h1 {
+            font-size: 2.4rem;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+
+        .titles h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #a7f3d0;
+            letter-spacing: 0.5px;
+        }
+
+        .titles h3 {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #e2e8f0;
+            margin-top: 8px;
+            background: rgba(0,0,0,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        .unit-badge {
+            background: var(--warning);
+            color: var(--dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .social-links a {
+            color: #25D366;
+            font-size: 2.5rem;
+            text-decoration: none;
+            background: white;
+            border-radius: 50%;
+            width: 65px;
+            height: 65px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .social-links a:hover {
+            transform: scale(1.15) translateY(-5px);
+            box-shadow: 0 8px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            flex-grow: 1;
+            width: 100%;
+        }
+
+        /* Menus and Screens */
+        .screen {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            animation: fadeIn 0.4s ease-out;
+            border: 1px solid #e2e8f0;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .screen h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .screen p {
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .game-card {
+            background: linear-gradient(135deg, #ffffff, #f0fdf4);
+            border: 2px solid #e2e8f0;
+            border-bottom: 6px solid var(--primary);
+            border-radius: 20px;
+            padding: 30px 20px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-bottom-color: #064e3b;
+            color: white;
+            box-shadow: 0 15px 25px rgba(5, 150, 105, 0.3);
+        }
+
+        .game-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .game-card i {
+            font-size: 3.5rem;
+            color: var(--primary);
+            transition: color 0.3s;
+        }
+
+        .game-card:hover i {
+            color: white;
+        }
+
+        /* Game UI */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px dashed #cbd5e1;
+        }
+
+        .top-bar h3 {
+            font-size: 1.2rem;
+            color: #475569;
+        }
+
+        .btn-back {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            box-shadow: 0 4px 0 #b91c1c;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-back:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #b91c1c;
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.4;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px dashed #cbd5e1;
+        }
+
+        /* Options */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #e2e8f0;
+            color: var(--dark);
+            padding: 18px;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 5px 0 #cbd5e1;
+            position: relative;
+        }
+
+        .option-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 0 0 #cbd5e1;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: #f1f5f9;
+        }
+
+        .option-btn.correct {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+            box-shadow: 0 5px 0 #064e3b;
+        }
+
+        .option-btn.wrong {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: white;
+            box-shadow: 0 5px 0 #b91c1c;
+        }
+
+        /* Game 2: Bubbles */
+        .bubbles-container {
+            position: relative;
+            height: 450px;
+            background: linear-gradient(to bottom, #a7f3d0, #ecfdf5);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 4px solid var(--primary);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .bubble {
+            position: absolute;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95), rgba(167, 243, 208, 0.9));
+            border: 2px solid rgba(255,255,255,0.7);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 800;
+            color: var(--dark);
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1), inset -5px -5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.1s;
+            text-align: center;
+            padding: 10px;
+            font-size: 1.1rem;
+        }
+        .bubble:active { transform: scale(0.9); }
+
+        /* Game 3: Targets */
+        .targets-container {
+            position: relative;
+            height: 400px;
+            background: linear-gradient(135deg, #064e3b, #047857);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 4px solid var(--warning);
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        .target {
+            position: absolute;
+            background: radial-gradient(circle, #fff, #fca5a5, #ef4444);
+            border: 4px solid white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: 800;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+            cursor: crosshair;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            white-space: nowrap;
+        }
+
+        /* Rewrite Game Styles */
+        .rewrite-instruction {
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+        .original-sentence {
+            font-size: 1.5rem;
+            color: var(--dark);
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px dashed #cbd5e1;
+        }
+        #rewrite-bracket {
+            font-size: 1.3rem; 
+            color: var(--primary); 
+            font-weight: bold; 
+            margin-bottom: 30px;
+        }
+        #rewrite-input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.4rem;
+            border: 3px solid #cbd5e1;
+            border-radius: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+            text-align: center;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        #rewrite-input:focus {
+            border-color: var(--primary);
+        }
+        #rewrite-input:disabled {
+            background-color: #f1f5f9;
+            color: #475569;
+        }
+
+        /* Feedback icons */
+        .feedback-icon {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 10rem;
+            z-index: 1000;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .feedback-icon.show { transform: translate(-50%, -50%) scale(1) rotate(10deg); }
+        .feedback-icon.correct { color: var(--success); }
+        .feedback-icon.wrong { color: var(--danger); }
+
+        /* Results Screen */
+        .results-list {
+            text-align: left;
+            margin-top: 25px;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 2px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 15px;
+            background: #f8fafc;
+        }
+
+        .mistake-item {
+            background: white;
+            padding: 15px;
+            border-left: 5px solid var(--danger);
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+        }
+
+        .mistake-q { font-weight: 600; margin-bottom: 8px; font-size: 1.1rem; color: var(--dark); }
+        .mistake-a { color: var(--success); font-weight: 800; }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-top: auto;
+            border-top: 4px solid var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 25px 20px; flex-direction: column; text-align: center; }
+            .header-content { flex-direction: column; gap: 15px; }
+            .logo-container { width: 160px; height: 160px; } 
+            .titles h1 { font-size: 1.8rem; }
+            .titles h2 { font-size: 1.2rem; }
+            .option-btn { font-size: 1.1rem; padding: 15px; }
+            .question-text { font-size: 1.4rem; padding: 15px; }
+            .social-links a { width: 55px; height: 55px; font-size: 2.2rem; }
+            .target { font-size: 0.9rem; padding: 10px 15px; }
+            #rewrite-input { font-size: 1.1rem; padding: 12px; }
+            .original-sentence { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="logo.jpg" alt="ELMISTER" onerror="this.onerror=null; this.src='logo.jpeg'; setTimeout(() => { if(!this.complete || this.naturalWidth === 0) this.src='https://placehold.co/240x240/059669/FFFFFF?text=ELMISTER'; }, 200);">
+            </div>
+            <div class="titles">
+                <div class="unit-badge">Third Prep - First Term</div>
+                <h1>ELMISTER IN ENGLISH</h1>
+                <h2>Mr. Abdelrahman Elshafie</h2>
+                <h3>Unit 2: Staying Connected - Grammar: Third Conditional (If)</h3>
+            </div>
+        </div>
+        <div class="social-links">
+            <a href="https://wa.me/201021354522" target="_blank" title="Contact via WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <h2>Welcome! Choose a game to start:</h2>
+            <p>Test your knowledge on the Third Conditional (If + Past Perfect -> would have + P.P.)</p>
+            <div class="menu-grid">
+                <div class="game-card" onclick="startGame(1)">
+                    <i class="fas fa-list-ul"></i>
+                    <h3>Multiple Choice</h3>
+                </div>
+                <div class="game-card" onclick="startGame(2)">
+                    <i class="fas fa-soap"></i>
+                    <h3>Falling Bubbles</h3>
+                </div>
+                <div class="game-card" onclick="startGame(3)">
+                    <i class="fas fa-crosshairs"></i>
+                    <h3>Target Practice</h3>
+                </div>
+                <div class="game-card" onclick="startGame(4)">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>True or False</h3>
+                </div>
+                <div class="game-card" onclick="startGame(5)">
+                    <i class="fas fa-keyboard"></i>
+                    <h3>Rewrite & Correct</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen Container -->
+        <div id="game-screen" class="screen">
+            <div class="top-bar">
+                <button class="btn-back" onclick="returnToMenu()"><i class="fas fa-arrow-left"></i> Back</button>
+                <h3>Question <span id="q-number">1</span> / <span id="total-q">25</span></h3>
+                <h3>Score: <span id="score-display">0</span></h3>
+            </div>
+            
+            <div id="question-container" class="question-text"></div>
+            
+            <!-- Game 1 & 4 Area -->
+            <div id="options-container" class="options-grid"></div>
+
+            <!-- Game 2 Area (Bubbles) -->
+            <div id="bubbles-area" class="bubbles-container" style="display: none;"></div>
+
+            <!-- Game 3 Area (Targets) -->
+            <div id="targets-area" class="targets-container" style="display: none;"></div>
+
+            <!-- Game 5 Area (Rewrite) -->
+            <div id="rewrite-area" style="display: none; text-align: center;">
+                <p class="rewrite-instruction">Follow the instructions to rewrite or correct the sentence:</p>
+                <div id="original-sentence" class="original-sentence"></div>
+                <div id="rewrite-bracket"></div>
+                <input type="text" id="rewrite-input" placeholder="Type your answer here..." autocomplete="off">
+                <button id="btn-submit-rewrite" class="btn-back" style="background: var(--primary); box-shadow: 0 4px 0 #064e3b; margin: 20px auto; font-size: 1.3rem; padding: 15px 40px;" onclick="submitRewrite()">Submit</button>
+                <button id="btn-next-rewrite" class="btn-back" style="background: var(--warning); color: var(--dark); box-shadow: 0 4px 0 #d97706; margin: 20px auto; font-size: 1.3rem; padding: 15px 40px; display: none;" onclick="nextRewriteQuestion()">Next Question <i class="fas fa-arrow-right"></i></button>
+                <div id="rewrite-feedback" style="min-height: 40px; margin-top: 15px; font-weight: bold; font-size: 1.2rem;"></div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <h2>Game Over!</h2>
+            <h3 style="margin: 20px 0; font-size: 1.8rem; color: var(--primary);">Final Score: <span id="final-score"></span> / <span id="final-total">25</span></h3>
+            <div id="mistakes-container" class="results-list"></div>
+            <button class="btn-back" style="margin-top: 25px; padding: 15px 30px; background: var(--primary); box-shadow: 0 5px 0 #064e3b; font-size: 1.2rem; margin-left: auto; margin-right: auto;" onclick="returnToMenu()">
+                <i class="fas fa-home"></i> Return to Main Menu
+            </button>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        ELMISTER IN ENGLISH - Mr. Abdelrahman Elshafie
+    </footer>
+
+    <!-- Feedback Icons -->
+    <i class="fas fa-check-circle feedback-icon correct" id="icon-correct"></i>
+    <i class="fas fa-times-circle feedback-icon wrong" id="icon-wrong"></i>
+
+    <script>
+        // Audio Context setup for generic sounds
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioContext();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            if (type === 'correct') {
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(400, audioCtx.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.15);
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.15);
+            } else if (type === 'wrong') {
+                oscillator.type = 'sawtooth';
+                oscillator.frequency.setValueAtTime(300, audioCtx.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.3);
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.3);
+            }
+        }
+
+        // Language questions for Third Prep - First Term, Unit 2: Third Conditional
+        const rewriteTemplates = [
+            { q: "He didn't play well. He didn't win the match.", bracket: "(Use: If)", ans: ["If he had played well, he would have won the match", "If he had played well he would have won the match."] },
+            { q: "He didn't study hard. He didn't pass the exam.", bracket: "(Use: If)", ans: ["If he had studied hard, he would have passed the exam", "If he had studied hard he would have passed the exam."] },
+            { q: "He didn't get up early. He didn't catch the bus.", bracket: "(Use: If)", ans: ["If he had got up early, he would have caught the bus", "If he had gotten up early, he would have caught the bus", "If he had got up early he would have caught the bus."] },
+            { q: "They didn't save money. They didn't buy a house.", bracket: "(Use: If)", ans: ["If they had saved money, they would have bought a house", "If they had saved money they would have bought a house."] },
+            { q: "I didn't go. I didn't meet her.", bracket: "(Use: If)", ans: ["If I had gone, I would have met her", "If I had gone I would have met her."] },
+            { q: "I didn't speak English. I didn't understand the message.", bracket: "(Use: If)", ans: ["If I had spoken English, I would have understood the message", "If I had spoken English I would have understood the message."] },
+            { q: "If I have studied hard, I'd have passed.", bracket: "(Correct the mistake)", ans: ["If I had studied hard, I'd have passed", "If I had studied hard, I would have passed", "If I had studied hard I'd have passed."] },
+            { q: "If she had leave early, she would have caught the train.", bracket: "(Correct the mistake)", ans: ["If she had left early, she would have caught the train", "If she had left early she would have caught the train."] },
+            { q: "If we had brought the map, we won't have gotten lost.", bracket: "(Correct the mistake)", ans: ["If we had brought the map, we wouldn't have gotten lost", "If we had brought the map, we wouldn't have got lost", "If we had brought the map we wouldn't have gotten lost."] },
+            { q: "If he had told me, I would help.", bracket: "(Correct the mistake)", ans: ["If he had told me, I would have helped", "If he had told me I would have helped."] },
+            { q: "If they scored one more goal, they wouldn't have lost the match.", bracket: "(Correct the mistake)", ans: ["If they had scored one more goal, they wouldn't have lost the match", "If they had scored one more goal they wouldn't have lost the match."] }
+        ];
+
+        const generateQuestions = (count, type) => {
+            if (type === 'REWRITE') {
+                return [...rewriteTemplates].sort(() => Math.random() - 0.5).slice(0, 10);
+            }
+            
+            // Multiple Choice / TF questions based on Unit 2 Grammar (Third Conditional)
+            const templates = [
+                { text: "If I had brought my umbrella, I _____ wet.", ans: "wouldn't have got", wrong: ["wouldn't get", "won't get", "didn't get"] },
+                { text: "If Ahmed _____ more, he would have passed the exam.", ans: "had studied", wrong: ["studied", "studies", "has studied"] },
+                { text: "If we had left earlier, we _____ the bus.", ans: "would have caught", wrong: ["would catch", "will catch", "caught"] },
+                { text: "If it _____ rained, we wouldn't have gone out.", ans: "had", wrong: ["has", "would have", "did"] },
+                { text: "If she had listened to her parents, she _____ the accident.", ans: "would have avoided", wrong: ["will avoid", "avoids", "avoided"] },
+                { text: "If he had driven carefully, he _____ have succeeded.", ans: "would", wrong: ["will", "does", "had"] },
+                { text: "If we had gone to the museum, we _____ the new exhibition.", ans: "would have seen", wrong: ["saw", "will see", "had seen"] },
+                { text: "If she _____ the instructions, she wouldn't have done it incorrectly.", ans: "had read", wrong: ["read", "has read", "reads"] },
+                { text: "He would have passed the exam if he _____ hard.", ans: "had studied", wrong: ["studied", "would study", "studies"] },
+                { text: "If they _____ early, they would have caught the train.", ans: "had left", wrong: ["left", "have left", "leave"] },
+                { text: "If I had known, I _____ gone.", ans: "would have", wrong: ["had", "will have", "have"] },
+                { text: "She wouldn't have got lost if she _____ the map.", ans: "had brought", wrong: ["brought", "brings", "has brought"] },
+                { text: "If he had played well, he _____ won the match.", ans: "would have", wrong: ["will have", "had", "have"] },
+                { text: "If they had saved money, they _____ bought a house.", ans: "would have", wrong: ["will have", "would", "had"] },
+                { text: "If I had gone to the party, I _____ met her.", ans: "would have", wrong: ["will have", "had", "would"] },
+                { text: "If you had asked me, I _____ helped you.", ans: "would have", wrong: ["will have", "had", "have"] },
+                { text: "I wouldn't have gone out if I _____ it was going to rain.", ans: "had known", wrong: ["knew", "know", "have known"] },
+                { text: "If he _____ told me the truth, I wouldn't have been angry.", ans: "had", wrong: ["has", "did", "would"] },
+                { text: "We would have won the match if we _____ better.", ans: "had played", wrong: ["played", "play", "have played"] },
+                { text: "If she had _____ early, she wouldn't have missed the bus.", ans: "woken up", wrong: ["woke up", "wakes up", "wake up"] },
+                { text: "If they _____ one more goal, they wouldn't have lost.", ans: "had scored", wrong: ["scored", "score", "have scored"] },
+                { text: "If I had spoken English, I _____ understood the message.", ans: "would have", wrong: ["will have", "had", "have"] },
+                { text: "She _____ avoided the problem if she had listened.", ans: "would have", wrong: ["will have", "has", "had"] },
+                { text: "They _____ bought a house if they had saved money.", ans: "would have", wrong: ["will have", "had", "would"] },
+                { text: "If he had got up early, he _____ caught the train.", ans: "would have", wrong: ["will have", "had", "have"] }
+            ];
+
+            const shuffled = [...templates].sort(() => Math.random() - 0.5);
+            const selectedTemplates = shuffled.slice(0, Math.min(count, templates.length));
+
+            return selectedTemplates.map(t => {
+                if (type === 'TF') {
+                    let isTrue = Math.random() > 0.5;
+                    let displayedWord = isTrue ? t.ans : t.wrong[Math.floor(Math.random() * t.wrong.length)];
+                    let text = t.text.replace("_____", `[ ${displayedWord} ]`);
+                    return {
+                        q: text,
+                        options: ["True", "False"],
+                        answer: isTrue ? "True" : "False",
+                        originalAnswer: t.ans
+                    };
+                } else {
+                    let options = [t.ans, ...t.wrong].slice(0,4).sort(() => Math.random() - 0.5);
+                    return {
+                        q: t.text,
+                        options: options,
+                        answer: t.ans
+                    };
+                }
+            });
+        };
+
+        let currentGameId = null;
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let mistakes = [];
+        let activeIntervals = [];
+        let currentQuestionsList = [];
+        let totalQuestions = 25;
+
+        const screens = document.querySelectorAll('.screen');
+        const qNumberSpan = document.getElementById('q-number');
+        const totalQSpan = document.getElementById('total-q');
+        const scoreSpan = document.getElementById('score-display');
+        const qContainer = document.getElementById('question-container');
+        const optionsContainer = document.getElementById('options-container');
+        const bubblesArea = document.getElementById('bubbles-area');
+        const targetsArea = document.getElementById('targets-area');
+        const rewriteArea = document.getElementById('rewrite-area');
+        const originalSentenceDiv = document.getElementById('original-sentence');
+        const rewriteBracket = document.getElementById('rewrite-bracket');
+        const rewriteInput = document.getElementById('rewrite-input');
+
+        rewriteInput.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                // If submit is visible and enabled, submit. If next is visible, go next.
+                const submitBtn = document.getElementById('btn-submit-rewrite');
+                const nextBtn = document.getElementById('btn-next-rewrite');
+                
+                if (submitBtn.style.display !== 'none' && !submitBtn.disabled) {
+                    submitRewrite();
+                } else if (nextBtn.style.display !== 'none') {
+                    nextRewriteQuestion();
+                }
+            }
+        });
+
+        function switchScreen(screenId) {
+            screens.forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function returnToMenu() {
+            clearGameIntervals();
+            switchScreen('main-menu');
+        }
+
+        function clearGameIntervals() {
+            activeIntervals.forEach(clearInterval);
+            activeIntervals = [];
+            bubblesArea.innerHTML = '';
+            targetsArea.innerHTML = '';
+        }
+
+        function showFeedbackIcon(isCorrect) {
+            const icon = document.getElementById(isCorrect ? 'icon-correct' : 'icon-wrong');
+            icon.classList.add('show');
+            setTimeout(() => icon.classList.remove('show'), 600);
+        }
+
+        function startGame(gameId) {
+            audioCtx.resume();
+            currentGameId = gameId;
+            currentQuestionIndex = 0;
+            score = 0;
+            mistakes = [];
+            clearGameIntervals();
+            
+            let type = 'MCQ';
+            if (gameId === 4) type = 'TF';
+            if (gameId === 5) type = 'REWRITE';
+            
+            // Generate 25 questions for MCQ/TF/Games, 10 for Rewrite
+            let qCount = (gameId === 5) ? 10 : 25;
+            currentQuestionsList = generateQuestions(qCount, type);
+            totalQuestions = currentQuestionsList.length;
+            totalQSpan.innerText = totalQuestions;
+            
+            scoreSpan.innerText = score;
+            switchScreen('game-screen');
+            
+            optionsContainer.style.display = 'none';
+            bubblesArea.style.display = 'none';
+            targetsArea.style.display = 'none';
+            rewriteArea.style.display = 'none';
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIndex >= totalQuestions || currentQuestionIndex >= currentQuestionsList.length) {
+                endGame();
+                return;
+            }
+
+            clearGameIntervals();
+            const qData = currentQuestionsList[currentQuestionIndex];
+            qNumberSpan.innerText = currentQuestionIndex + 1;
+            qContainer.innerText = qData.q;
+            qContainer.style.display = 'block';
+
+            if (currentGameId === 1 || currentGameId === 4) {
+                optionsContainer.style.display = 'grid';
+                optionsContainer.innerHTML = '';
+                qData.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.innerText = opt;
+                    btn.onclick = () => handleAnswer(opt === qData.answer, opt, qData);
+                    optionsContainer.appendChild(btn);
+                });
+            } else if (currentGameId === 2) {
+                bubblesArea.style.display = 'block';
+                startBubblesGame(qData);
+            } else if (currentGameId === 3) {
+                targetsArea.style.display = 'block';
+                startTargetsGame(qData);
+            } else if (currentGameId === 5) {
+                rewriteArea.style.display = 'block';
+                originalSentenceDiv.innerText = qData.q;
+                rewriteBracket.innerText = `${qData.bracket}`;
+                qContainer.style.display = 'none'; // Hide main question text for rewrite
+                rewriteInput.value = '';
+                rewriteInput.disabled = false;
+                rewriteInput.style.borderColor = "#cbd5e1";
+                
+                const submitBtn = document.getElementById('btn-submit-rewrite');
+                submitBtn.disabled = false;
+                submitBtn.style.display = 'inline-block';
+                
+                document.getElementById('btn-next-rewrite').style.display = 'none';
+                document.getElementById('rewrite-feedback').innerHTML = '';
+                setTimeout(() => rewriteInput.focus(), 100);
+            }
+        }
+
+        function normalizeString(str) {
+            return str.toLowerCase().replace(/[.,!?'"]/g, '').replace(/\s+/g, ' ').trim();
+        }
+
+        function submitRewrite() {
+            const userInput = rewriteInput.value;
+            if(!userInput.trim()) return; 
+
+            const qData = currentQuestionsList[currentQuestionIndex];
+            const normalizedUser = normalizeString(userInput);
+
+            let isCorrect = false;
+            let correctAnsStr = qData.ans[0]; 
+
+            for (let possibleAns of qData.ans) {
+                if (normalizedUser === normalizeString(possibleAns)) {
+                    isCorrect = true;
+                    break;
+                }
+            }
+
+            const feedbackDiv = document.getElementById('rewrite-feedback');
+            const submitBtn = document.getElementById('btn-submit-rewrite');
+            const nextBtn = document.getElementById('btn-next-rewrite');
+
+            submitBtn.disabled = true;
+            rewriteInput.disabled = true;
+
+            if (isCorrect) {
+                playSound('correct');
+                showFeedbackIcon(true);
+                score++;
+                scoreSpan.innerText = score;
+                feedbackDiv.innerHTML = '<span style="color: var(--success);"><i class="fas fa-check"></i> Excellent!</span>';
+                rewriteInput.style.borderColor = "var(--success)";
+            } else {
+                playSound('wrong');
+                showFeedbackIcon(false);
+                mistakes.push({
+                    q: qData.q + " " + qData.bracket,
+                    correct: correctAnsStr
+                });
+                feedbackDiv.innerHTML = `<span style="color: var(--danger);"><i class="fas fa-times"></i> Answer: ${correctAnsStr}</span>`;
+                rewriteInput.style.borderColor = "var(--danger)";
+            }
+
+            // Hide Submit, Show Next
+            submitBtn.style.display = 'none';
+            nextBtn.style.display = 'inline-block';
+            nextBtn.focus();
+        }
+
+        function nextRewriteQuestion() {
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        function handleAnswer(isCorrect, selectedOpt, qData) {
+            clearGameIntervals(); 
+            
+            if (isCorrect) {
+                playSound('correct');
+                showFeedbackIcon(true);
+                score++;
+                scoreSpan.innerText = score;
+            } else {
+                playSound('wrong');
+                showFeedbackIcon(false);
+                mistakes.push({
+                    q: qData.q,
+                    correct: qData.originalAnswer || qData.answer
+                });
+            }
+
+            if (currentGameId === 1 || currentGameId === 4) {
+                const buttons = optionsContainer.querySelectorAll('button');
+                buttons.forEach(btn => {
+                    btn.disabled = true;
+                    if (btn.innerText === qData.answer) btn.classList.add('correct');
+                    else if (btn.innerText === selectedOpt && !isCorrect) btn.classList.add('wrong');
+                });
+            }
+
+            // Move to the next question automatically for MCQ, Bubbles, and Targets
+            setTimeout(() => {
+                currentQuestionIndex++;
+                loadQuestion();
+            }, 1200);
+        }
+
+        function startBubblesGame(qData) {
+            bubblesArea.innerHTML = '';
+            const width = bubblesArea.clientWidth;
+            const height = bubblesArea.clientHeight;
+            
+            const segmentWidth = width / qData.options.length;
+            
+            qData.options.forEach((opt, i) => {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                bubble.innerText = opt;
+                // Make bubbles slightly larger to fit longer text if needed
+                const size = 90 + Math.random() * 30; 
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                
+                let minLeft = i * segmentWidth;
+                let maxLeft = (i + 1) * segmentWidth - size;
+                if (maxLeft < minLeft) maxLeft = minLeft; 
+                
+                bubble.style.left = (minLeft + Math.random() * (maxLeft - minLeft)) + 'px';
+                bubble.style.top = '-150px';
+                
+                bubble.onclick = () => handleAnswer(opt === qData.answer, opt, qData);
+                bubblesArea.appendChild(bubble);
+
+                let currentTop = -100 - (Math.random() * 150); 
+                let speed = 0.25 + Math.random() * 0.25; 
+                
+                const interval = setInterval(() => {
+                    currentTop += speed;
+                    bubble.style.top = currentTop + 'px';
+                    
+                    if (currentTop > height) {
+                        clearInterval(interval);
+                        if (opt === qData.answer) {
+                            handleAnswer(false, "Missed", qData);
+                        }
+                    }
+                }, 20);
+                activeIntervals.push(interval);
+            });
+        }
+
+        function startTargetsGame(qData) {
+            targetsArea.innerHTML = '';
+            const height = targetsArea.clientHeight;
+            const width = targetsArea.clientWidth;
+            
+            const rowHeight = height / qData.options.length;
+            
+            qData.options.forEach((opt, i) => {
+                const target = document.createElement('div');
+                target.className = 'target';
+                target.innerText = opt;
+                
+                targetsArea.appendChild(target);
+                const targetHeight = target.offsetHeight || 50;
+
+                let minTop = i * rowHeight;
+                let maxTop = (i + 1) * rowHeight - targetHeight;
+                if (maxTop < minTop) maxTop = minTop; 
+
+                target.style.top = (minTop + Math.random() * (maxTop - minTop)) + 'px';
+                target.style.left = '-350px'; 
+                
+                target.onclick = () => handleAnswer(opt === qData.answer, opt, qData);
+
+                let currentLeft = -250 - (Math.random() * 150); 
+                let speed = 0.8 + Math.random() * 0.6; 
+                
+                const interval = setInterval(() => {
+                    currentLeft += speed;
+                    target.style.left = currentLeft + 'px';
+                    
+                    if (currentLeft > width) {
+                        clearInterval(interval);
+                        if (opt === qData.answer) {
+                            handleAnswer(false, "Missed", qData);
+                        }
+                    }
+                }, 20);
+                activeIntervals.push(interval);
+            });
+        }
+
+        function endGame() {
+            clearGameIntervals();
+            switchScreen('results-screen');
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('final-total').innerText = totalQuestions;
+            
+            const mistakesContainer = document.getElementById('mistakes-container');
+            mistakesContainer.innerHTML = '';
+            
+            if (mistakes.length === 0) {
+                mistakesContainer.innerHTML = '<div style="color:var(--success); font-weight:800; font-size:1.5rem; text-align:center;">Excellent! No mistakes.</div>';
+            } else {
+                mistakes.forEach(m => {
+                    const div = document.createElement('div');
+                    div.className = 'mistake-item';
+                    div.innerHTML = `
+                        <div class="mistake-q">${m.q}</div>
+                        <div class="mistake-a"><i class="fas fa-check"></i> Correct Answer: ${m.correct}</div>
+                    `;
+                    mistakesContainer.appendChild(div);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
