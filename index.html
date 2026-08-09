@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unit 2: Staying Connected - ELMISTER IN ENGLISH - Third Prep First Term</title>
+    <title>Unit 2: Better Communication - Grammar: Third Conditional - ELMISTER IN ENGLISH - Third Prep First Term</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
@@ -345,9 +345,6 @@
             cursor: pointer;
             box-shadow: 0 8px 15px rgba(0,0,0,0.1), inset -5px -5px 15px rgba(0,0,0,0.1);
             transition: transform 0.1s;
-            text-align: center;
-            padding: 10px;
-            font-size: 1.1rem;
         }
         .bubble:active { transform: scale(0.9); }
 
@@ -384,22 +381,6 @@
             font-size: 1.2rem;
             color: #64748b;
             margin-bottom: 15px;
-        }
-        .original-sentence {
-            font-size: 1.5rem;
-            color: var(--dark);
-            font-weight: bold;
-            margin-bottom: 10px;
-            background: #f1f5f9;
-            padding: 15px;
-            border-radius: 10px;
-            border: 2px dashed #cbd5e1;
-        }
-        #rewrite-bracket {
-            font-size: 1.3rem; 
-            color: var(--primary); 
-            font-weight: bold; 
-            margin-bottom: 30px;
         }
         #rewrite-input {
             width: 100%;
@@ -484,7 +465,6 @@
             .social-links a { width: 55px; height: 55px; font-size: 2.2rem; }
             .target { font-size: 0.9rem; padding: 10px 15px; }
             #rewrite-input { font-size: 1.1rem; padding: 12px; }
-            .original-sentence { font-size: 1.2rem; }
         }
     </style>
 </head>
@@ -499,7 +479,7 @@
                 <div class="unit-badge">Third Prep - First Term</div>
                 <h1>ELMISTER IN ENGLISH</h1>
                 <h2>Mr. Abdelrahman Elshafie</h2>
-                <h3>Unit 2: Staying Connected - Grammar: Third Conditional (If)</h3>
+                <h3>Unit 2: Better Communication - Grammar: Third Conditional</h3>
             </div>
         </div>
         <div class="social-links">
@@ -511,7 +491,7 @@
         <!-- Main Menu -->
         <div id="main-menu" class="screen active">
             <h2>Welcome! Choose a game to start:</h2>
-            <p>Test your knowledge on the Third Conditional (If + Past Perfect -> would have + P.P.)</p>
+            <p>Test your knowledge on Third Conditional!</p>
             <div class="menu-grid">
                 <div class="game-card" onclick="startGame(1)">
                     <i class="fas fa-list-ul"></i>
@@ -531,7 +511,7 @@
                 </div>
                 <div class="game-card" onclick="startGame(5)">
                     <i class="fas fa-keyboard"></i>
-                    <h3>Rewrite & Correct</h3>
+                    <h3>Correct Sentences</h3>
                 </div>
             </div>
         </div>
@@ -557,9 +537,8 @@
 
             <!-- Game 5 Area (Rewrite) -->
             <div id="rewrite-area" style="display: none; text-align: center;">
-                <p class="rewrite-instruction">Follow the instructions to rewrite or correct the sentence:</p>
-                <div id="original-sentence" class="original-sentence"></div>
-                <div id="rewrite-bracket"></div>
+                <p class="rewrite-instruction">Rewrite the sentence correcting the word(s) in brackets:</p>
+                <div id="rewrite-bracket" style="font-size: 1.5rem; color: var(--primary); font-weight: bold; margin-bottom: 30px;"></div>
                 <input type="text" id="rewrite-input" placeholder="Type your answer here..." autocomplete="off">
                 <button id="btn-submit-rewrite" class="btn-back" style="background: var(--primary); box-shadow: 0 4px 0 #064e3b; margin: 20px auto; font-size: 1.3rem; padding: 15px 40px;" onclick="submitRewrite()">Submit</button>
                 <button id="btn-next-rewrite" class="btn-back" style="background: var(--warning); color: var(--dark); box-shadow: 0 4px 0 #d97706; margin: 20px auto; font-size: 1.3rem; padding: 15px 40px; display: none;" onclick="nextRewriteQuestion()">Next Question <i class="fas fa-arrow-right"></i></button>
@@ -620,19 +599,18 @@
             }
         }
 
-        // Language questions for Third Prep - First Term, Unit 2: Third Conditional
+        // Language questions for Third Prep - First Term, Unit 2: Better Communication: Third Conditional
         const rewriteTemplates = [
-            { q: "He didn't play well. He didn't win the match.", bracket: "(Use: If)", ans: ["If he had played well, he would have won the match", "If he had played well he would have won the match."] },
-            { q: "He didn't study hard. He didn't pass the exam.", bracket: "(Use: If)", ans: ["If he had studied hard, he would have passed the exam", "If he had studied hard he would have passed the exam."] },
-            { q: "He didn't get up early. He didn't catch the bus.", bracket: "(Use: If)", ans: ["If he had got up early, he would have caught the bus", "If he had gotten up early, he would have caught the bus", "If he had got up early he would have caught the bus."] },
-            { q: "They didn't save money. They didn't buy a house.", bracket: "(Use: If)", ans: ["If they had saved money, they would have bought a house", "If they had saved money they would have bought a house."] },
-            { q: "I didn't go. I didn't meet her.", bracket: "(Use: If)", ans: ["If I had gone, I would have met her", "If I had gone I would have met her."] },
-            { q: "I didn't speak English. I didn't understand the message.", bracket: "(Use: If)", ans: ["If I had spoken English, I would have understood the message", "If I had spoken English I would have understood the message."] },
-            { q: "If I have studied hard, I'd have passed.", bracket: "(Correct the mistake)", ans: ["If I had studied hard, I'd have passed", "If I had studied hard, I would have passed", "If I had studied hard I'd have passed."] },
-            { q: "If she had leave early, she would have caught the train.", bracket: "(Correct the mistake)", ans: ["If she had left early, she would have caught the train", "If she had left early she would have caught the train."] },
-            { q: "If we had brought the map, we won't have gotten lost.", bracket: "(Correct the mistake)", ans: ["If we had brought the map, we wouldn't have gotten lost", "If we had brought the map, we wouldn't have got lost", "If we had brought the map we wouldn't have gotten lost."] },
-            { q: "If he had told me, I would help.", bracket: "(Correct the mistake)", ans: ["If he had told me, I would have helped", "If he had told me I would have helped."] },
-            { q: "If they scored one more goal, they wouldn't have lost the match.", bracket: "(Correct the mistake)", ans: ["If they had scored one more goal, they wouldn't have lost the match", "If they had scored one more goal they wouldn't have lost the match."] }
+            { q: "If I (know), I would have helped you.", bracket: "Correct the mistake / Rewrite", ans: ["If I had known, I would have helped you", "If I had known, I would have helped you."] },
+            { q: "She (pass) the exam if she had studied.", bracket: "Correct the mistake / Rewrite", ans: ["She would have passed the exam if she had studied", "She would have passed the exam if she had studied."] },
+            { q: "If they (leave) earlier, they wouldn't have missed the bus.", bracket: "Correct the mistake / Rewrite", ans: ["If they had left earlier, they wouldn't have missed the bus", "If they had left earlier, they wouldn't have missed the bus."] },
+            { q: "We (win) if we had communicated better.", bracket: "Correct the mistake / Rewrite", ans: ["We would have won if we had communicated better", "We would have won if we had communicated better."] },
+            { q: "If you (ask) me, I would have explained.", bracket: "Correct the mistake / Rewrite", ans: ["If you had asked me, I would have explained", "If you had asked me, I would have explained."] },
+            { q: "He (apologize) if he had realized his mistake.", bracket: "Correct the mistake / Rewrite", ans: ["He would have apologized if he had realized his mistake", "He would have apologized if he had realized his mistake."] },
+            { q: "If she (share) her feelings, they wouldn't have argued.", bracket: "Correct the mistake / Rewrite", ans: ["If she had shared her feelings, they wouldn't have argued", "If she had shared her feelings, they wouldn't have argued."] },
+            { q: "I (understand) if you had spoken clearly.", bracket: "Correct the mistake / Rewrite", ans: ["I would have understood if you had spoken clearly", "I would have understood if you had spoken clearly."] },
+            { q: "If we (talk) calmly, we would have solved the problem.", bracket: "Correct the mistake / Rewrite", ans: ["If we had talked calmly, we would have solved the problem", "If we had talked calmly, we would have solved the problem."] },
+            { q: "She (forgive) him if he had explained sooner.", bracket: "Correct the mistake / Rewrite", ans: ["She would have forgiven him if he had explained sooner", "She would have forgiven him if he had explained sooner."] },
         ];
 
         const generateQuestions = (count, type) => {
@@ -640,33 +618,28 @@
                 return [...rewriteTemplates].sort(() => Math.random() - 0.5).slice(0, 10);
             }
             
-            // Multiple Choice / TF questions based on Unit 2 Grammar (Third Conditional)
+            // Multiple Choice / TF questions based on Unit 2: Better Communication Grammar (Third Conditional)
             const templates = [
-                { text: "If I had brought my umbrella, I _____ wet.", ans: "wouldn't have got", wrong: ["wouldn't get", "won't get", "didn't get"] },
-                { text: "If Ahmed _____ more, he would have passed the exam.", ans: "had studied", wrong: ["studied", "studies", "has studied"] },
-                { text: "If we had left earlier, we _____ the bus.", ans: "would have caught", wrong: ["would catch", "will catch", "caught"] },
-                { text: "If it _____ rained, we wouldn't have gone out.", ans: "had", wrong: ["has", "would have", "did"] },
-                { text: "If she had listened to her parents, she _____ the accident.", ans: "would have avoided", wrong: ["will avoid", "avoids", "avoided"] },
-                { text: "If he had driven carefully, he _____ have succeeded.", ans: "would", wrong: ["will", "does", "had"] },
-                { text: "If we had gone to the museum, we _____ the new exhibition.", ans: "would have seen", wrong: ["saw", "will see", "had seen"] },
-                { text: "If she _____ the instructions, she wouldn't have done it incorrectly.", ans: "had read", wrong: ["read", "has read", "reads"] },
-                { text: "He would have passed the exam if he _____ hard.", ans: "had studied", wrong: ["studied", "would study", "studies"] },
-                { text: "If they _____ early, they would have caught the train.", ans: "had left", wrong: ["left", "have left", "leave"] },
-                { text: "If I had known, I _____ gone.", ans: "would have", wrong: ["had", "will have", "have"] },
-                { text: "She wouldn't have got lost if she _____ the map.", ans: "had brought", wrong: ["brought", "brings", "has brought"] },
-                { text: "If he had played well, he _____ won the match.", ans: "would have", wrong: ["will have", "had", "have"] },
-                { text: "If they had saved money, they _____ bought a house.", ans: "would have", wrong: ["will have", "would", "had"] },
-                { text: "If I had gone to the party, I _____ met her.", ans: "would have", wrong: ["will have", "had", "would"] },
-                { text: "If you had asked me, I _____ helped you.", ans: "would have", wrong: ["will have", "had", "have"] },
-                { text: "I wouldn't have gone out if I _____ it was going to rain.", ans: "had known", wrong: ["knew", "know", "have known"] },
-                { text: "If he _____ told me the truth, I wouldn't have been angry.", ans: "had", wrong: ["has", "did", "would"] },
-                { text: "We would have won the match if we _____ better.", ans: "had played", wrong: ["played", "play", "have played"] },
-                { text: "If she had _____ early, she wouldn't have missed the bus.", ans: "woken up", wrong: ["woke up", "wakes up", "wake up"] },
-                { text: "If they _____ one more goal, they wouldn't have lost.", ans: "had scored", wrong: ["scored", "score", "have scored"] },
-                { text: "If I had spoken English, I _____ understood the message.", ans: "would have", wrong: ["will have", "had", "have"] },
-                { text: "She _____ avoided the problem if she had listened.", ans: "would have", wrong: ["will have", "has", "had"] },
-                { text: "They _____ bought a house if they had saved money.", ans: "would have", wrong: ["will have", "had", "would"] },
-                { text: "If he had got up early, he _____ caught the train.", ans: "would have", wrong: ["will have", "had", "have"] }
+                { text: "If she _____ harder, she would have passed the exam.", ans: "had studied", wrong: ["studied", "studies", "would study"] },
+                { text: "If I _____ you, I would have helped.", ans: "had been", wrong: ["was", "am", "would be"] },
+                { text: "She would have called if she _____ your number.", ans: "had had", wrong: ["has", "had", "would have"] },
+                { text: "If they _____ earlier, they wouldn't have missed the bus.", ans: "had left", wrong: ["left", "leave", "would leave"] },
+                { text: "If he _____ more carefully, he wouldn't have broken it.", ans: "had listened", wrong: ["listened", "listens", "would listen"] },
+                { text: "We would have won if we _____ better as a team.", ans: "had communicated", wrong: ["communicated", "communicate", "would communicate"] },
+                { text: "If you _____ me, I would have explained.", ans: "had asked", wrong: ["asked", "ask", "would ask"] },
+                { text: "She wouldn't have been upset if he _____ the truth.", ans: "had told", wrong: ["told", "tells", "would tell"] },
+                { text: "If I _____ the message, I would have replied.", ans: "had seen", wrong: ["saw", "see", "would see"] },
+                { text: "They _____ have solved the problem if they had talked calmly.", ans: "would", wrong: ["had", "have", "will"] },
+                { text: "If she _____ her feelings, they wouldn't have argued.", ans: "had shared", wrong: ["shared", "shares", "would share"] },
+                { text: "I would have understood if you _____ clearly.", ans: "had spoken", wrong: ["spoke", "speak", "would speak"] },
+                { text: "If we _____ face to face, there wouldn't have been a misunderstanding.", ans: "had talked", wrong: ["talked", "talk", "would talk"] },
+                { text: "He would have apologized if he _____ his mistake.", ans: "had realized", wrong: ["realized", "realizes", "would realize"] },
+                { text: "If they _____ more patient, they would have resolved the conflict.", ans: "had been", wrong: ["were", "are", "would be"] },
+                { text: "She _____ have forgiven him if he had explained sooner.", ans: "would", wrong: ["had", "has", "will"] },
+                { text: "If I _____ his tone of voice, I would have understood him better.", ans: "had noticed", wrong: ["noticed", "notice", "would notice"] },
+                { text: "We wouldn't have lost contact if we _____ in touch.", ans: "had stayed", wrong: ["stayed", "stay", "would stay"] },
+                { text: "If she _____ him earlier, she would have avoided the problem.", ans: "had told", wrong: ["told", "tells", "would tell"] },
+                { text: "They would have connected better if they _____ to each other.", ans: "had listened", wrong: ["listened", "listens", "would listen"] },
             ];
 
             const shuffled = [...templates].sort(() => Math.random() - 0.5);
@@ -711,7 +684,6 @@
         const bubblesArea = document.getElementById('bubbles-area');
         const targetsArea = document.getElementById('targets-area');
         const rewriteArea = document.getElementById('rewrite-area');
-        const originalSentenceDiv = document.getElementById('original-sentence');
         const rewriteBracket = document.getElementById('rewrite-bracket');
         const rewriteInput = document.getElementById('rewrite-input');
 
@@ -812,8 +784,7 @@
                 startTargetsGame(qData);
             } else if (currentGameId === 5) {
                 rewriteArea.style.display = 'block';
-                originalSentenceDiv.innerText = qData.q;
-                rewriteBracket.innerText = `${qData.bracket}`;
+                rewriteBracket.innerText = `${qData.q}`;
                 qContainer.style.display = 'none'; // Hide main question text for rewrite
                 rewriteInput.value = '';
                 rewriteInput.disabled = false;
@@ -868,7 +839,7 @@
                 playSound('wrong');
                 showFeedbackIcon(false);
                 mistakes.push({
-                    q: qData.q + " " + qData.bracket,
+                    q: qData.q,
                     correct: correctAnsStr
                 });
                 feedbackDiv.innerHTML = `<span style="color: var(--danger);"><i class="fas fa-times"></i> Answer: ${correctAnsStr}</span>`;
@@ -916,7 +887,7 @@
             setTimeout(() => {
                 currentQuestionIndex++;
                 loadQuestion();
-            }, 1200);
+            }, 1000);
         }
 
         function startBubblesGame(qData) {
@@ -930,8 +901,7 @@
                 const bubble = document.createElement('div');
                 bubble.className = 'bubble';
                 bubble.innerText = opt;
-                // Make bubbles slightly larger to fit longer text if needed
-                const size = 90 + Math.random() * 30; 
+                const size = 80 + Math.random() * 20; 
                 bubble.style.width = size + 'px';
                 bubble.style.height = size + 'px';
                 
@@ -946,7 +916,7 @@
                 bubblesArea.appendChild(bubble);
 
                 let currentTop = -100 - (Math.random() * 150); 
-                let speed = 0.25 + Math.random() * 0.25; 
+                let speed = 0.25 + Math.random() * 0.25; // Medium speed: faster but not too fast
                 
                 const interval = setInterval(() => {
                     currentTop += speed;
@@ -983,12 +953,12 @@
                 if (maxTop < minTop) maxTop = minTop; 
 
                 target.style.top = (minTop + Math.random() * (maxTop - minTop)) + 'px';
-                target.style.left = '-350px'; 
+                target.style.left = '-250px'; 
                 
                 target.onclick = () => handleAnswer(opt === qData.answer, opt, qData);
 
-                let currentLeft = -250 - (Math.random() * 150); 
-                let speed = 0.8 + Math.random() * 0.6; 
+                let currentLeft = -200 - (Math.random() * 150); 
+                let speed = 0.8 + Math.random() * 0.5; 
                 
                 const interval = setInterval(() => {
                     currentLeft += speed;
