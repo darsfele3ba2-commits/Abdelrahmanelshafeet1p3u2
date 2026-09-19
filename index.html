@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -513,6 +513,10 @@
                     <i class="fas fa-keyboard"></i>
                     <h3>Correct Sentences</h3>
                 </div>
+                <div class="game-card" onclick="startGame(6)">
+                    <i class="fas fa-pen-fancy"></i>
+                    <h3>Rewrite Sentences</h3>
+                </div>
             </div>
         </div>
 
@@ -537,7 +541,7 @@
 
             <!-- Game 5 Area (Rewrite) -->
             <div id="rewrite-area" style="display: none; text-align: center;">
-                <p class="rewrite-instruction">Rewrite the sentence correcting the word(s) in brackets:</p>
+                <p class="rewrite-instruction" id="rewrite-instruction-text">Rewrite the sentence correcting the word(s) in brackets:</p>
                 <div id="rewrite-bracket" style="font-size: 1.5rem; color: var(--primary); font-weight: bold; margin-bottom: 30px;"></div>
                 <input type="text" id="rewrite-input" placeholder="Type your answer here..." autocomplete="off">
                 <button id="btn-submit-rewrite" class="btn-back" style="background: var(--primary); box-shadow: 0 4px 0 #064e3b; margin: 20px auto; font-size: 1.3rem; padding: 15px 40px;" onclick="submitRewrite()">Submit</button>
@@ -613,11 +617,27 @@
             { q: "She (forgive) him if he had explained sooner.", bracket: "Correct the mistake / Rewrite", ans: ["She would have forgiven him if he had explained sooner", "She would have forgiven him if he had explained sooner."] },
         ];
 
+        const rewriteSentencesTemplates = [
+            { q: "She didn't study, so she failed the exam.", bracket: "If", ans: ["If she had studied, she would have passed the exam", "If she had studied, she would have passed the exam."] },
+            { q: "I didn't know your number, so I didn't call you.", bracket: "If", ans: ["If I had known your number, I would have called you", "If I had known your number, I would have called you."] },
+            { q: "They left late, so they missed the bus.", bracket: "If", ans: ["If they had left earlier, they wouldn't have missed the bus", "If they had left earlier, they would not have missed the bus", "If they had left earlier, they wouldn't have missed the bus."] },
+            { q: "We didn't communicate well, so we lost the game.", bracket: "If", ans: ["If we had communicated well, we would have won the game", "If we had communicated well, we would have won the game."] },
+            { q: "You didn't ask me, so I didn't explain.", bracket: "If", ans: ["If you had asked me, I would have explained", "If you had asked me, I would have explained."] },
+            { q: "He didn't realize his mistake, so he didn't apologize.", bracket: "If", ans: ["If he had realized his mistake, he would have apologized", "If he had realized his mistake, he would have apologized."] },
+            { q: "She didn't share her feelings, so they argued.", bracket: "If", ans: ["If she had shared her feelings, they wouldn't have argued", "If she had shared her feelings, they would not have argued", "If she had shared her feelings, they wouldn't have argued."] },
+            { q: "You didn't speak clearly, so I didn't understand.", bracket: "If", ans: ["If you had spoken clearly, I would have understood", "If you had spoken clearly, I would have understood."] },
+            { q: "We didn't talk calmly, so we didn't solve the problem.", bracket: "If", ans: ["If we had talked calmly, we would have solved the problem", "If we had talked calmly, we would have solved the problem."] },
+            { q: "He didn't explain sooner, so she didn't forgive him.", bracket: "If", ans: ["If he had explained sooner, she would have forgiven him", "If he had explained sooner, she would have forgiven him."] },
+        ];
+
         const generateQuestions = (count, type) => {
             if (type === 'REWRITE') {
                 return [...rewriteTemplates].sort(() => Math.random() - 0.5).slice(0, 10);
             }
-            
+            if (type === 'REWRITE_SENT') {
+                return [...rewriteSentencesTemplates].sort(() => Math.random() - 0.5).slice(0, 10);
+            }
+
             // Multiple Choice / TF questions based on Unit 2: Better Communication Grammar (Third Conditional)
             const templates = [
                 { text: "If she _____ harder, she would have passed the exam.", ans: "had studied", wrong: ["studied", "studies", "would study"] },
@@ -736,9 +756,10 @@
             let type = 'MCQ';
             if (gameId === 4) type = 'TF';
             if (gameId === 5) type = 'REWRITE';
-            
+            if (gameId === 6) type = 'REWRITE_SENT';
+
             // Generate 25 questions for MCQ/TF/Games, 10 for Rewrite
-            let qCount = (gameId === 5) ? 10 : 25;
+            let qCount = (gameId === 5 || gameId === 6) ? 10 : 25;
             currentQuestionsList = generateQuestions(qCount, type);
             totalQuestions = currentQuestionsList.length;
             totalQSpan.innerText = totalQuestions;
@@ -782,18 +803,25 @@
             } else if (currentGameId === 3) {
                 targetsArea.style.display = 'block';
                 startTargetsGame(qData);
-            } else if (currentGameId === 5) {
+            } else if (currentGameId === 5 || currentGameId === 6) {
                 rewriteArea.style.display = 'block';
-                rewriteBracket.innerText = `${qData.q}`;
-                qContainer.style.display = 'none'; // Hide main question text for rewrite
+                const instructionEl = document.getElementById('rewrite-instruction-text');
+                if (currentGameId === 5) {
+                    rewriteBracket.innerText = `${qData.q}`;
+                    qContainer.style.display = 'none'; // Hide main question text for rewrite
+                    instructionEl.innerText = 'Rewrite the sentence correcting the word(s) in brackets:';
+                } else {
+                    rewriteBracket.innerText = `(${qData.bracket})`;
+                    instructionEl.innerText = 'Rewrite the sentence using the word in brackets:';
+                }
                 rewriteInput.value = '';
                 rewriteInput.disabled = false;
                 rewriteInput.style.borderColor = "#cbd5e1";
-                
+
                 const submitBtn = document.getElementById('btn-submit-rewrite');
                 submitBtn.disabled = false;
                 submitBtn.style.display = 'inline-block';
-                
+
                 document.getElementById('btn-next-rewrite').style.display = 'none';
                 document.getElementById('rewrite-feedback').innerHTML = '';
                 setTimeout(() => rewriteInput.focus(), 100);
@@ -839,7 +867,7 @@
                 playSound('wrong');
                 showFeedbackIcon(false);
                 mistakes.push({
-                    q: qData.q,
+                    q: (currentGameId === 6) ? `${qData.q} (${qData.bracket})` : qData.q,
                     correct: correctAnsStr
                 });
                 feedbackDiv.innerHTML = `<span style="color: var(--danger);"><i class="fas fa-times"></i> Answer: ${correctAnsStr}</span>`;
